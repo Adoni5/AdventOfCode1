@@ -2,5 +2,6 @@
     "rust-analyzer.linkedProjects": [
         "./2023/rust/Cargo.toml",
         "./2026/rust/Cargo.toml"
-    ]
+    ],
+    "python-envs.defaultEnvManager": "ms-python.python:venv"
 }
