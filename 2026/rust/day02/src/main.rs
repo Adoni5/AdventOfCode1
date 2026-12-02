@@ -14,7 +14,7 @@ fn dist(sequence: &str, program: &String) -> Option<i32> {
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let sequence = "roygbv";
     let program = std::fs::read_to_string("day02/input")?;
-    // println!("{}", dist(sequence, &program).unwrap());
+    println!("{}", dist(sequence, &program).unwrap());
     let order = "rvbgyo";
     let rank: HashMap<char, usize> = order
         .chars()
