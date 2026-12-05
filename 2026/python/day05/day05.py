@@ -1,5 +1,6 @@
 from functools import lru_cache
 from itertools import product
+from collections import deque
 
 test_input = "[bksp] [9] [2] [*5] [oct] [1->9] [0->3] [*9] [/2]"
 
@@ -40,5 +41,18 @@ for i in range(1, 4):
             print(button_combo)
             input = press(input, button)
         unique_digits.add(input)
-print(sum(map(int, unique_digits)))
-print(len(unique_digits))
+
+results, next = {0}, deque(["0"])
+
+
+while next:
+    start = next.popleft()
+    for button in buttons:
+        moved_to = press(start, button)
+        if moved_to not in results and int(moved_to) < 10000:
+            results.add(moved_to)
+            next.append(moved_to)
+        else:
+            continue
+
+print(sum(map(int, results)))
